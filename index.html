@@ -418,7 +418,7 @@
       </div>
 
       <button class="cta" type="submit">무료로 사주 보기</button>
-      <p class="fineprint">입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산됩니다.</p>
+      <p class="fineprint">입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산됩니다.<br>무료 풀이 · 상세 리포트 2,900원 (선택)</p>
     </form>
 
     <div class="trust">
@@ -426,6 +426,11 @@
       <div><b>오행 분석</b>여덟 글자 분포</div>
       <div><b>무료</b>결제 없이 확인</div>
     </div>
+
+    <p class="foot"><b>사주결</b> · 운영 신기방기랩<br>
+    문의 <a href="https://www.instagram.com/singibangilab/" target="_blank" rel="noopener" style="color:inherit">인스타그램 @singibangilab</a><br>
+    상세 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.<br>
+    사주는 재미와 참고를 위한 풀이입니다. © 2026</p>
   </section>
 
   <!-- ===== 결과 화면 ===== -->
@@ -490,7 +495,10 @@
       </ul>
     </details>
 
-    <p class="foot"><b id="foot-brand">사주결</b> · 사주는 재미와 참고를 위한 풀이입니다.<br />© 2026</p>
+    <p class="foot"><b id="foot-brand">사주결</b> · 운영 신기방기랩<br />
+    문의 <a href="https://www.instagram.com/singibangilab/" target="_blank" rel="noopener" style="color:inherit">인스타그램 @singibangilab</a><br />
+    상세 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.<br />
+    사주는 재미와 참고를 위한 풀이입니다. © 2026</p>
   </section>
 
 </div>
@@ -935,7 +943,7 @@ const ELEM_STRONG = {
   0:"목의 기운이 강해 시작하는 힘과 성장욕이 두드러집니다. 다만 밀어붙이는 힘이 세서 주변이 따라오기 벅찰 수 있으니, 중간 점검과 위임이 속도를 오래 유지시킵니다.",
   1:"화의 기운이 강해 열정과 표현이 앞섭니다. 감정의 진폭이 큰 편이라 잘 데워졌다가 급하게 식는 일이 생기니, 회복 시간을 일정에 미리 넣어두세요.",
   2:"토의 기운이 강해 중심이 단단하고 책임감이 있습니다. 다만 변화에 몸이 늦게 따라가, 익숙한 방식을 하나씩 바꿔보는 것이 답답함을 풉니다.",
-  3:"금의 기운이 강해 결단과 기준이 분명합니다. 칼같은 판단이 사람을 긴장하게 만들 수 있으니, 말끝을 조금 부드럽게 다듬는 것만으로 평가가 달라집니다.",
+  3:"금의 기운이 강해 결단과 기준이 분명합니다. 칼 같은 판단이 사람을 긴장하게 만들 수 있으니, 말끝을 조금 부드럽게 다듬는 것만으로 평가가 달라집니다.",
   4:"수의 기운이 강해 생각이 깊고 유연합니다. 다만 방향이 정해지기 전에 에너지가 흩어지기 쉬우니, 선택지를 셋 이하로 줄이는 게 효율적입니다."
 };
 const ELEM_WEAK = {
@@ -1322,6 +1330,11 @@ function jdToKST(jd){
   return {y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate()};
 }
 
+let paidBodies = {};
+const LOCKED_PLACEHOLDER =
+  "<p>이 섹션의 상세 풀이는 결제 후 열립니다. 원국의 기운과 시기를 함께 읽어, 지금 어떤 선택이 유리한지 구체적으로 짚어 드립니다.</p>" +
+  "<p>좋은 시기와 조심할 시기를 나눠 설명하고, 일상에서 바로 적용할 수 있는 기준까지 함께 정리했습니다.</p>";
+
 function renderPaid(d, info){
   const dayStem = d.dayStem;
   const g = d.groups;
@@ -1457,6 +1470,11 @@ function renderPaid(d, info){
      body: flowBody}
   ];
 
+  // 잠금 상태에서는 유료 본문을 DOM에 넣지 않는다(복사·스크린리더로 읽히지 않게).
+  // 본문은 메모리에만 보관하고 unlock() 시점에 주입한다.
+  paidBodies = {};
+  items.forEach(it => { paidBodies[it.key] = it.body; });
+
   $("#paid-list").innerHTML = `
     <div class="paid-item unlocked" style="border-color:rgba(216,182,120,.2)">
       <header><span class="num">총평</span><h3>${info.name ? esc(info.name) + "님의 원국 요약" : "원국 요약"}</h3></header>
@@ -1467,7 +1485,7 @@ function renderPaid(d, info){
         <header><span class="num">${it.num}</span><h3>${it.title}</h3></header>
         <p class="lead">${it.lead}</p>
         <span class="lock-chip">🔒 결제 후 전체 열람</span>
-        <div class="rest">${it.body}</div>
+        <div class="rest" aria-hidden="true">${LOCKED_PLACEHOLDER}</div>
       </article>`).join("");
 
   $$("#paid-list .paid-item[data-key]").forEach(el => {
@@ -1533,6 +1551,11 @@ function unlock(opts){
   $$("#paid-list .paid-item").forEach(el => {
     el.classList.remove("locked");
     el.classList.add("unlocked");
+    const rest = el.querySelector(".rest");
+    if (rest && el.dataset.key && paidBodies[el.dataset.key]){
+      rest.innerHTML = paidBodies[el.dataset.key];
+      rest.removeAttribute("aria-hidden");
+    }
   });
   // 이미 결제한 고객에게는 가격·결제 버튼 영역을 다시 보여주지 않는다.
   $("#pay-box").classList.add("is-hidden");
@@ -1545,6 +1568,8 @@ function relock(){
   $$("#paid-list .paid-item[data-key]").forEach(el => {
     el.classList.add("locked");
     el.classList.remove("unlocked");
+    const rest = el.querySelector(".rest");
+    if (rest){ rest.innerHTML = LOCKED_PLACEHOLDER; rest.setAttribute("aria-hidden","true"); }
   });
   $("#pay-box").classList.remove("is-hidden");
   $("#preview-banner").classList.remove("show");
