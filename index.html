@@ -7,7 +7,7 @@
 <meta name="description" content="생년월일시로 보는 무료 사주풀이. 만세력으로 사주팔자와 오행 분포를 계산하고, 타고난 성향과 2026년 흐름을 읽어드립니다." />
 <meta name="theme-color" content="#080b14" />
 <meta property="og:title" content="사주결 · 무료 사주풀이" />
-<meta property="og:description" content="생년월일시만 넣으면 사주팔자와 오행 분포를 계산해 드립니다. 상세 풀이는 2,900원." />
+<meta property="og:description" content="생년월일시만 넣으면 사주팔자와 오행 분포를 계산해 드립니다. 상세 풀이는 연말 기념 1,900원." />
 <!-- Google tag (gtag.js) — GA4 사주결 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y0BPPTVKF0"></script>
 <script>
@@ -348,7 +348,15 @@
   .loading p{font-size:12.5px;color:var(--sub);letter-spacing:.06em;margin:0}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.001s !important;transition-duration:.001s !important}}
 
+  .sticky-pay{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,11,20,0),rgba(8,11,20,.94) 30%);z-index:30}
+  .sticky-pay .cta{height:52px}
+  .sticky-pay p{text-align:center;font-size:11px;color:var(--sub);margin:6px 0 0}
+  .mid-cta{margin-top:14px;text-align:center}
+  .mid-cta p{font-size:12px;color:var(--sub);margin:0 0 10px}
+  .anchor{font-size:12px;color:var(--sub);text-align:center;margin:0 0 12px;line-height:1.6}
+  .anchor b{color:var(--gold-soft);font-weight:500}
   .foot{text-align:center;font-size:10.5px;color:#525a6d;line-height:1.7;margin-top:30px}
+  .foot .refund{font-size:9.5px;color:#454d5f}
   .foot b{color:var(--mute);font-weight:500}
 </style>
 </head>
@@ -418,7 +426,7 @@
       </div>
 
       <button class="cta" type="submit">무료로 사주 보기</button>
-      <p class="fineprint">입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산됩니다.<br>무료 풀이 · 상세 리포트 2,900원 (선택)</p>
+      <p class="fineprint">입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산됩니다.<br>무료 풀이 · 상세 리포트 연말 기념 1,900원 (선택)</p>
     </form>
 
     <div class="trust">
@@ -429,8 +437,8 @@
 
     <p class="foot"><b>사주결</b> · 운영 신기방기랩<br>
     문의 <a href="https://www.instagram.com/singibangilab/" target="_blank" rel="noopener" style="color:inherit">인스타그램 @singibangilab</a><br>
-    상세 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.<br>
-    사주는 재미와 참고를 위한 풀이입니다. © 2026</p>
+    사주는 재미와 참고를 위한 풀이입니다. © 2026<br>
+    <span class="refund">상세 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.</span></p>
   </section>
 
   <!-- ===== 결과 화면 ===== -->
@@ -460,6 +468,11 @@
     <!-- 무료 풀이 -->
     <div class="reads" id="free-reads"></div>
 
+    <div class="mid-cta" id="mid-cta">
+      <p>돈·인연 흐름의 구체적인 시기는 상세 풀이에서 이어집니다.</p>
+      <button class="cta" type="button" id="mid-pay-btn">연말 기념 1,900원으로 상세 풀이 보기</button>
+    </div>
+
     <!-- 유료 -->
     <section class="paid" id="paid">
       <p class="paid-eyebrow">DETAIL REPORT</p>
@@ -474,8 +487,10 @@
       <div id="paid-list"></div>
 
       <div class="pay-box" id="pay-box">
-        <div class="price-line"><span class="p" id="price-main">2,900원</span><span class="d">1회 결제 · 상세 리포트 전체</span></div>
-        <button class="cta" type="button" id="pay-btn">2,900원으로 상세 풀이 전체 보기</button>
+        <p class="anchor">사주 카페 한 번 보는 값의 <b>10분의 1도 안 되는 가격</b>으로,<br>재물·직업·연애·월별 흐름 4개 섹션을 한 번에 엽니다.</p>
+        <div class="price-line"><span class="p" id="price-main">1,900원</span><span class="d">연말 기념 · 1회 결제 · 상세 리포트 전체</span></div>
+        <button class="cta" type="button" id="pay-btn">1,900원으로 상세 풀이 전체 보기</button>
+        <p class="fineprint">결제 후 바로 열람할 수 있어요. 전화번호는 결제 확인용으로만 쓰입니다.</p>
         <button class="ghost small" type="button" id="preview-btn">미리보기: 결제 완료 후 화면 보기</button>
       </div>
     </section>
@@ -497,8 +512,12 @@
 
     <p class="foot"><b id="foot-brand">사주결</b> · 운영 신기방기랩<br />
     문의 <a href="https://www.instagram.com/singibangilab/" target="_blank" rel="noopener" style="color:inherit">인스타그램 @singibangilab</a><br />
-    상세 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.<br />
-    사주는 재미와 참고를 위한 풀이입니다. © 2026</p>
+    사주는 재미와 참고를 위한 풀이입니다. © 2026<br />
+    <span class="refund">상세 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.</span></p>
+    <div class="sticky-pay is-hidden" id="sticky-pay">
+      <button class="cta" type="button" id="sticky-pay-btn">연말 기념 1,900원 · 상세 풀이 열기</button>
+      <p>결제 후 바로 열람 · 재물·직업·연애·월별 흐름</p>
+    </div>
   </section>
 
 </div>
@@ -526,8 +545,8 @@
    ===================================================================== */
 const CONFIG = {
   PAYMENT_URL: "https://www.latpeed.com/products/WtAzh",
-  PRICE: 2900,
-  PRICE_TEXT: "2,900원",
+  PRICE: 1900,
+  PRICE_TEXT: "1,900원",
   PREVIEW_MODE: false,
   SUCCESS_PARAM: "paid",
   BRAND: "사주결"
@@ -1279,6 +1298,8 @@ function renderResult(d, input){
   // 화면 전환
   $("#screen-input").classList.add("is-hidden");
   $("#screen-result").classList.remove("is-hidden");
+  if (!state.paidUnlocked) $("#sticky-pay").classList.remove("is-hidden");
+  if (typeof gtag === "function") gtag("event", "result_view", { event_category: "engagement" });
   window.scrollTo(0, 0);
   document.body.classList.remove("preview");
 }
@@ -1526,11 +1547,16 @@ function bindSeg(sel, key){
   });
 }
 
-// GA4: 2,900원 상세 풀이 결제 버튼 클릭
+// GA4: 상세 풀이 결제 버튼 클릭
 function trackPaymentClick(){
   if (typeof gtag === "function"){
-    gtag("event", "payment_click", { event_category: "conversion", value: 2900, currency: "KRW" });
+    gtag("event", "payment_click", { event_category: "conversion", value: CONFIG.PRICE, currency: "KRW" });
   }
+}
+function goPay(){
+  trackPaymentClick();
+  if (CONFIG.PAYMENT_URL){ setTimeout(() => { window.location.href = CONFIG.PAYMENT_URL; }, 250); return; }
+  openPayModal();
 }
 
 function openPayModal(){
@@ -1559,6 +1585,8 @@ function unlock(opts){
   });
   // 이미 결제한 고객에게는 가격·결제 버튼 영역을 다시 보여주지 않는다.
   $("#pay-box").classList.add("is-hidden");
+  $("#sticky-pay").classList.add("is-hidden");
+  $("#mid-cta").classList.add("is-hidden");
   // '미리보기 모드' 배너와 [잠금 화면으로] 버튼은 제작 확인용 미리보기에서만.
   // ?paid=1 로 들어온 실제 결제 고객 화면에는 나오지 않는다.
   $("#preview-banner").classList.toggle("show", isPreview);
@@ -1572,12 +1600,14 @@ function relock(){
     if (rest){ rest.innerHTML = LOCKED_PLACEHOLDER; rest.setAttribute("aria-hidden","true"); }
   });
   $("#pay-box").classList.remove("is-hidden");
+  $("#mid-cta").classList.remove("is-hidden");
   $("#preview-banner").classList.remove("show");
   document.body.classList.remove("preview");
 }
 
 function onSubmit(e){
   e.preventDefault();
+  if (typeof gtag === "function") gtag("event", "form_start", { event_category: "engagement" });
   const y = Number($("#f-year").value);
   const m = Number($("#f-month").value);
   const d = Number($("#f-day").value);
@@ -1647,16 +1677,18 @@ function init(){
   $("#f-leap").addEventListener("change", rebuildDays);
   $("#saju-form").addEventListener("submit", onSubmit);
 
-  $("#pay-btn").addEventListener("click", () => {
-    trackPaymentClick();
-    if (!CONFIG.PREVIEW_MODE && !CONFIG.PAYMENT_URL){
-      openPayModal();
-      return;
-    }
-    // GA4 이벤트가 전송될 틈을 준 뒤 결제 페이지로 이동한다.
-    if (CONFIG.PAYMENT_URL){ setTimeout(() => { window.location.href = CONFIG.PAYMENT_URL; }, 250); return; }
-    openPayModal();
-  });
+  $("#pay-btn").addEventListener("click", goPay);
+  $("#mid-pay-btn").addEventListener("click", goPay);
+  $("#sticky-pay-btn").addEventListener("click", goPay);
+  if ("IntersectionObserver" in window){
+    let paidSeen = false;
+    new IntersectionObserver(entries => {
+      if (!paidSeen && entries.some(e => e.isIntersecting)){
+        paidSeen = true;
+        if (typeof gtag === "function") gtag("event", "paid_section_view", { event_category: "engagement" });
+      }
+    }, {threshold: 0.2}).observe($("#paid"));
+  }
   $("#preview-btn").addEventListener("click", () => { if (CONFIG.PREVIEW_MODE) unlock({preview:true}); });
   $("#relock-btn").addEventListener("click", relock);
   $("#modal-close").addEventListener("click", () => $("#pay-modal").classList.remove("show"));
